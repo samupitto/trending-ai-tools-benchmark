@@ -91,6 +91,22 @@ debunked.
 Nobody maintains that; loading it wholesale would destroy an agent's context.
 Grep it and steal single skills instead.
 
+## Round 2 — six more, same night
+
+Full report: [`results/round2.md`](results/round2.md)
+
+| Repo | Stars* | Claim | Measured | Verdict |
+|---|---:|---|---|---|
+| microsoft/markitdown | 202,651 | Files/office to Markdown | All 4 fixtures converted, table preserved, 9.59 s total, 430 MB venv | ✅ Hype justified |
+| docling-project/docling | 72,155 | Layout/table-ready documents | 6.4 GB venv, ~20 s startup/file, default PDF crashed 3/3 (RapidOCR/torch), `--no-ocr` fine | ⚠️ Real engine, broken default here |
+| huggingface/smolagents | 30,893 | Barebones code agents | 17 MB wheels; CodeAgent+ToolCallingAgent ran tool with mock model, 42 in <0.1 s | ✅ Harness holds |
+| unclecode/crawl4ai | 89,158 | LLM-friendly crawler | Install died: 96 pkgs, >215 MB wheels, 2 Chromium stacks | ❓ Output unverified, weight is the finding |
+| Jakeschincariol/instagram-agent-skill | 13,732 | 13 skills run your Instagram | 13 skills/26 formulas real, 9/13 prompt-only, scorer English-only (static audit) | ⚠️ Overclaim, honest repo |
+| assafelovic/gpt-researcher | 31,237 | Autonomous deep research, any LLM | 225 KB wheel, ~140 direct deps, install failed in sandbox, needs OpenAI+Tavily by default | ⚠️ Platform, not a library |
+
+The five round-1 harness repos were blocked by execution-safety checks again;
+still no verdict claimed for them. Details and limits in round2.md.
+
 ## Not tested — and why
 
 Five harness repos (`deepseek-ai/deepseek-harness`, `paperclipai/paperclip`,
