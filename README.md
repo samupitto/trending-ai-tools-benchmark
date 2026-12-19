@@ -107,6 +107,17 @@ Full report: [`results/round2.md`](results/round2.md)
 The five round-1 harness repos were blocked by execution-safety checks again;
 still no verdict claimed for them. Details and limits in round2.md.
 
+## Round 3 — agent frameworks
+
+Full report: [`results/round3.md`](results/round3.md)
+
+| Repo | Stars* | Claim | Measured | Verdict |
+|---|---:|---|---|---|
+| pydantic/pydantic-ai | 21,785 | Typed end to end | TestModel tool+structured output offline, ~10 ms/run; full pkg 287 MB/95 pkgs | ✅ Use slim |
+| langchain-ai/langgraph | 46,497 | Resilient agents | State/checkpoint/streaming verified, ~4 ms/invoke, 92 MB | ✅ State machine, no magic |
+| crewAIInc/crewAI | 62,026 | Production multi-agent | 682 MB venv, keyless build ok, kickoff fail-fast clear, implicit OpenAI default | ⚠️ Works, fat |
+| microsoft/graphrag | 37,140 | Graph RAG | 1.1 GB, init interactive, index keyless hangs silently; maintenance mode per README | 🗑️ Research artifact |
+
 ## Not tested — and why
 
 Five harness repos (`deepseek-ai/deepseek-harness`, `paperclipai/paperclip`,
